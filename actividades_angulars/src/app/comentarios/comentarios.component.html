@@ -1,0 +1,35 @@
+<div class="container">
+
+  <h2>💬 Sistema de Comentarios</h2>
+
+  <p>Total: {{ comentarios.length }}</p>
+
+  <form (ngSubmit)="enviarComentario()">
+
+    <input
+      type="text"
+      placeholder="Nombre"
+      [(ngModel)]="nuevoComentario.name"
+      name="name"
+      required
+    />
+
+    <textarea
+      placeholder="Comentario"
+      [(ngModel)]="nuevoComentario.body"
+      name="body"
+      required
+    ></textarea>
+
+    <button type="submit">Enviar</button>
+
+  </form>
+
+  <hr>
+
+  <div *ngFor="let c of comentarios">
+    <h4>{{ c.name }}</h4>
+    <p>{{ c.body }}</p>
+  </div>
+
+</div>
